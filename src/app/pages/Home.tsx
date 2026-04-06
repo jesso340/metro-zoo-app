@@ -6,10 +6,14 @@ import { BenefitCard } from "../components/BenefitCard";
 import { StatCard } from "../components/StatCard";
 import { BenefitModal } from "../components/BenefitModal";
 import { Link } from "react-router";
+import { iOSNotification } from "../components/iOSNotification";
+import { ZooAssistant } from "../components/ZooAssistant";
 
 export function Home() {
   const [selectedBenefit, setSelectedBenefit] = useState<typeof benefits[0] | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [agentInitialState, setAgentInitialState] = useState<any>("idle");
+  const [showNotification, setShowNotification] = useState(true);
 
   const currentHour = new Date().getHours();
   const greeting =
@@ -28,7 +32,14 @@ export function Home() {
   };
 
   return (
-    <div className="space-y-8 pb-8">
+    <div className="space-y-8 pb-8 relative">
+      {showNotification && (
+        <iOSNotification onTap={() => {
+          setShowNotification(false);
+          setAgentInitialState("recommendation");
+        }} />
+      )}
+
       {/* Hero Section */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -51,30 +62,38 @@ export function Home() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-            <MapPin className="text-green-600 mb-3" size={32} strokeWidth={1.5} />
-            <div className="text-[38px] font-bold text-neutral-900 mb-2">1</div>
-            <div className="text-sm text-neutral-500">Visits</div>
+          <StatCard label="Visits" value={1} icon={MapPin} color="green" />
+          <StatCard label="Volunteer Hours" value={0} icon={Heart} color="red" />
+          <StatCard label="Programs" value={0} icon={GraduationCap} color="amber" />
+          <StatCard label="Saved" value="$50" icon={Tag} color="green" />
+        </div>
+      </motion.div>
+
+      {/* Embedded Agent Promo - Only shown when agent is idle */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="bg-gradient-to-br from-green-600 to-green-800 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden group cursor-pointer"
+        onClick={() => setAgentInitialState("recommendation")}
+      >
+        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
+          <Sparkles size={120} />
+        </div>
+        <div className="relative z-10 flex items-center gap-5">
+          <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20">
+            <Sparkles className="text-white" size={32} />
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-            <Heart className="text-red-400 mb-3" size={32} strokeWidth={1.5} />
-            <div className="text-[38px] font-bold text-neutral-900 mb-2">0</div>
-            <div className="text-sm text-neutral-500">Volunteer Hours</div>
+          <div>
+            <h3 className="text-xl font-bold mb-1">Your Intelligence Layer</h3>
+            <p className="text-green-50/80 text-sm font-medium">I've planned some moments for your family today.</p>
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-            <GraduationCap className="text-amber-500 mb-3" size={32} strokeWidth={1.5} />
-            <div className="text-[38px] font-bold text-neutral-900 mb-2">0</div>
-            <div className="text-sm text-neutral-500">Programs</div>
-            <div className="text-sm text-neutral-500">Completed</div>
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow-sm">
-            <Tag className="text-green-600 mb-3" size={32} strokeWidth={1.5} />
-            <div className="text-[38px] font-bold text-neutral-900 mb-2">$50</div>
-            <div className="text-sm text-neutral-500">Saved</div>
-            <div className="text-xs text-neutral-400 mt-1">vs. daily admission</div>
+          <div className="ml-auto">
+            <ChevronRight className="text-white/50" />
           </div>
         </div>
       </motion.div>
+
+      <ZooAssistant initialState={agentInitialState} key={agentInitialState} />
 
       {/* What to Do Today */}
       <section>

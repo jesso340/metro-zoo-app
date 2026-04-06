@@ -7,7 +7,7 @@ interface StatCardProps {
   value: string | number;
   subtext?: string;
   trend?: "up" | "down" | "neutral";
-  color?: "indigo" | "green" | "purple" | "orange";
+  color?: "indigo" | "green" | "purple" | "orange" | "red" | "amber";
 }
 
 export function StatCard({
@@ -19,10 +19,12 @@ export function StatCard({
   color = "indigo",
 }: StatCardProps) {
   const colorClasses = {
-    indigo: "bg-indigo-100 text-indigo-600",
-    green: "bg-green-100 text-green-600",
-    purple: "bg-purple-100 text-purple-600",
-    orange: "bg-orange-100 text-orange-600",
+    indigo: "bg-indigo-50 text-indigo-600",
+    green: "bg-green-50 text-green-600",
+    purple: "bg-purple-50 text-purple-600",
+    orange: "bg-orange-50 text-orange-600",
+    red: "bg-red-50 text-red-500",
+    amber: "bg-amber-50 text-amber-600",
   };
 
   return (

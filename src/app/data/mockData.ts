@@ -37,6 +37,34 @@ export interface Notification {
   read: boolean;
 }
 
+export interface Event {
+  id: string;
+  title: string;
+  time: string;
+  duration: string;
+  location: string;
+  reasoning: string;
+  highlights: string[];
+  weather: { temp: number; condition: string };
+  crowdLevel?: string;
+  membershipBenefit: string;
+  image: string;
+}
+
+export const familyEvent: Event = {
+  id: "family-cons-1",
+  title: "Family Conservation Day",
+  time: "10:30 AM - 2:00 PM",
+  duration: "3.5 hours",
+  location: "Conservation Center & Savanna Overlook",
+  reasoning: "Perfect for your kids' ages and matches your interest in wildlife protection.",
+  highlights: ["Hands-on seed planting", "Meet the Rhinos", "Junior Ranger badges"],
+  weather: { temp: 75, condition: "Sunny" },
+  crowdLevel: "Moderate",
+  membershipBenefit: "Included with your Family Membership",
+  image: "https://images.unsplash.com/photo-1534567059665-cbc729f27357?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxraWRzJTIwem9vJTIwZWR1Y2F0aW9ufGVufDF8fHx8MTc3NDQ2NzE5NXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+};
+
 export const userStats: UserStats = {
   name: "Grace Chen",
   memberSince: "2024-01-15",
