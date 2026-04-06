@@ -1,0 +1,13 @@
+{
+  "plugins": {
+    "slack": {
+      "enabled": true
+    },
+    "vercel": {
+      "enabled": true
+    },
+    "figma": {
+      "enabled": true
+    }
+  }
+}
